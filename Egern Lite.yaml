@@ -1,0 +1,120 @@
+vif_only: true
+geoip_db_url: https://raw.githubusercontent.com/Masaiki/GeoIP2-CN/release/Country.mmdb
+asn_db_url: https://raw.githubusercontent.com/P3TERX/GeoLite.mmdb/download/GeoLite2-ASN.mmdb
+proxy_latency_test_url: http://www.apple.com
+direct_latency_test_url: http://taobao.com
+dns: {}
+policy_groups:
+- select:
+    name: Proxy
+    policies:
+    - 美国节点
+    - 台湾节点
+    - 新加坡节点
+    - 日本节点
+    - DIRECT
+    flatten: false
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+    hidden: false
+- external:
+    name: 机场名称
+    type: select
+    urls:
+    - 这里添加你的机场订阅链接
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/GLaDOS.png
+    hidden: true
+- select:
+    name: 美国节点
+    policies:
+    - 机场名称
+    flatten: true
+    filter: 美国|US
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+    hidden: false
+- auto_test:
+    name: 台湾节点
+    policies:
+    - 机场名称
+    flatten: true
+    filter: 台湾|TW
+    interval: 300
+    tolerance: 50
+    timeout: 5
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+    hidden: false
+- auto_test:
+    name: 日本节点
+    policies:
+    - 机场名称
+    flatten: true
+    filter: 日本|JP
+    interval: 350
+    tolerance: 50
+    timeout: 5
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+    hidden: false
+- auto_test:
+    name: 新加坡节点
+    policies:
+    - 机场名称
+    flatten: true
+    filter: 新加坡|SG
+    interval: 350
+    tolerance: 50
+    timeout: 5
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+    hidden: false
+rules:
+- rule_set:
+    name: AdBlock
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Advertising/Advertising_All.list
+    policy: REJECT
+    disabled: false
+- rule_set:
+    name: ChinaMax
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/ChinaMax/ChinaMax_All.list
+    policy: DIRECT
+    disabled: false
+- rule_set:
+    name: Global
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Global/Global_All.list
+    policy: Proxy
+    disabled: false
+- ip_cidr:
+    match: 192.168.0.0/16
+    policy: DIRECT
+    no_resolve: false
+    disabled: false
+- ip_cidr:
+    match: 10.0.0.0/8
+    policy: DIRECT
+    no_resolve: false
+    disabled: false
+- ip_cidr:
+    match: 127.0.0.0/8
+    policy: DIRECT
+    no_resolve: false
+    disabled: false
+- ip_cidr:
+    match: 172.16.0.0/12
+    policy: DIRECT
+    no_resolve: false
+    disabled: false
+- ip_cidr:
+    match: 192.128.0.0/16
+    policy: DIRECT
+    no_resolve: false
+    disabled: false
+- ip_cidr:
+    match: 224.0.0.0/24
+    policy: DIRECT
+    no_resolve: false
+    disabled: false
+- geoip:
+    match: CN
+    policy: DIRECT
+    no_resolve: false
+    disabled: false
+- default:
+    name: Final
+    policy: Proxy
